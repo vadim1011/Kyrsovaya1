@@ -1,0 +1,112 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:BankDeposits.ViewModels"
+             x:Class="BankDeposits.Views.ReportPageView"
+             x:DataType="vm:ReportPageViewModel">
+
+  <Grid RowDefinitions="Auto,*">
+    <!-- Панель выбора отчета -->
+    <StackPanel Grid.Row="0" Orientation="Horizontal" Spacing="10" Margin="0,0,0,10">
+      <ComboBox SelectedIndex="{Binding SelectedReportIndex}" Width="400">
+        <ComboBoxItem>1. Сводка по клиентам</ComboBoxItem>
+        <ComboBoxItem>2. Сводка по вкладам</ComboBoxItem>
+        <ComboBoxItem>3. Активные и закрытые счета</ComboBoxItem>
+        <ComboBoxItem>4. Счета с истекающим сроком (30 дней)</ComboBoxItem>
+        <ComboBoxItem>5. Рейтинг клиентов по доходности</ComboBoxItem>
+      </ComboBox>
+      <Button Content="Экспорт в PDF"
+              Command="{Binding ExportPDFCommand}" />
+    </StackPanel>
+
+    <!-- Отчет 1: Сводка по клиентам -->
+    <DataGrid Grid.Row="1"
+              IsVisible="{Binding SelectedReportIndex, Converter={StaticResource IntEqualsConverter}, ConverterParameter=0}"
+              Items="{Binding ClientReport}"
+              AutoGenerateColumns="False"
+              IsReadOnly="True"
+              GridLinesVisibility="All"
+              BorderThickness="1"
+              BorderBrush="#ccc">
+      <DataGrid.Columns>
+        <DataGridTextColumn Header="ФИО" Binding="{Binding FullName}" Width="200" />
+        <DataGridTextColumn Header="Паспорт" Binding="{Binding Passport}" Width="120" />
+        <DataGridTextColumn Header="Телефон" Binding="{Binding Phone}" Width="150" />
+        <DataGridTextColumn Header="Кол-во счетов" Binding="{Binding AccountCount}" Width="100" />
+        <DataGridTextColumn Header="Общая сумма" Binding="{Binding TotalAmount, StringFormat={}{0:N2}}" Width="120" />
+        <DataGridTextColumn Header="Доход" Binding="{Binding TotalIncome, StringFormat={}{0:N2}}" Width="120" />
+        <DataGridTextColumn Header="Средняя ставка" Binding="{Binding AvgRate, StringFormat={}{0:F2}%}}" Width="120" />
+      </DataGrid.Columns>
+    </DataGrid>
+
+    <!-- Отчет 2: Сводка по вкладам -->
+    <DataGrid Grid.Row="1"
+              IsVisible="{Binding SelectedReportIndex, Converter={StaticResource IntEqualsConverter}, ConverterParameter=1}"
+              Items="{Binding VkladReport}"
+              AutoGenerateColumns="False"
+              IsReadOnly="True"
+              GridLinesVisibility="All"
+              BorderThickness="1"
+              BorderBrush="#ccc">
+      <DataGrid.Columns>
+        <DataGridTextColumn Header="Вклад" Binding="{Binding Name}" Width="150" />
+        <DataGridTextColumn Header="Срок (мес.)" Binding="{Binding TermMonths}" Width="100" />
+        <DataGridTextColumn Header="Ставка (%)" Binding="{Binding Rate, StringFormat={}{0:F2}}" Width="100" />
+        <DataGridTextColumn Header="Клиентов" Binding="{Binding ClientCount}" Width="100" />
+        <DataGridTextColumn Header="Общая сумма" Binding="{Binding TotalAmount, StringFormat={}{0:N2}}" Width="120" />
+        <DataGridTextColumn Header="Средний доход" Binding="{Binding AvgIncome, StringFormat={}{0:N2}}" Width="120" />
+      </DataGrid.Columns>
+    </DataGrid>
+
+    <!-- Отчет 3: Статусы -->
+    <DataGrid Grid.Row="1"
+              IsVisible="{Binding SelectedReportIndex, Converter={StaticResource IntEqualsConverter}, ConverterParameter=2}"
+              Items="{Binding StatusReport}"
+              AutoGenerateColumns="False"
+              IsReadOnly="True"
+              GridLinesVisibility="All"
+              BorderThickness="1"
+              BorderBrush="#ccc">
+      <DataGrid.Columns>
+        <DataGridTextColumn Header="Статус" Binding="{Binding Status}" Width="150" />
+        <DataGridTextColumn Header="Кол-во" Binding="{Binding Count}" Width="100" />
+        <DataGridTextColumn Header="Сумма вложений" Binding="{Binding TotalAmount, StringFormat={}{0:N2}}" Width="150" />
+        <DataGridTextColumn Header="Сумма дохода" Binding="{Binding TotalIncome, StringFormat={}{0:N2}}" Width="150" />
+      </DataGrid.Columns>
+    </DataGrid>
+
+    <!-- Отчет 4: Истекающие -->
+    <DataGrid Grid.Row="1"
+              IsVisible="{Binding SelectedReportIndex, Converter={StaticResource IntEqualsConverter}, ConverterParameter=3}"
+              Items="{Binding ExpiringReport}"
+              AutoGenerateColumns="False"
+              IsReadOnly="True"
+              GridLinesVisibility="All"
+              BorderThickness="1"
+              BorderBrush="#ccc">
+      <DataGrid.Columns>
+        <DataGridTextColumn Header="Клиент" Binding="{Binding ClientName}" Width="200" />
+        <DataGridTextColumn Header="Телефон" Binding="{Binding Phone}" Width="150" />
+        <DataGridTextColumn Header="Сумма" Binding="{Binding Amount, StringFormat={}{0:N2}}" Width="120" />
+        <DataGridTextColumn Header="Дата окончания" Binding="{Binding EndDate, StringFormat={}{0:dd.MM.yyyy}}" Width="150" />
+        <DataGridTextColumn Header="К выплате" Binding="{Binding PayoutAmount, StringFormat={}{0:N2}}" Width="120" />
+      </DataGrid.Columns>
+    </DataGrid>
+
+    <!-- Отчет 5: Топ клиентов -->
+    <DataGrid Grid.Row="1"
+              IsVisible="{Binding SelectedReportIndex, Converter={StaticResource IntEqualsConverter}, ConverterParameter=4}"
+              Items="{Binding TopClientsReport}"
+              AutoGenerateColumns="False"
+              IsReadOnly="True"
+              GridLinesVisibility="All"
+              BorderThickness="1"
+              BorderBrush="#ccc">
+      <DataGrid.Columns>
+        <DataGridTextColumn Header="Клиент" Binding="{Binding FullName}" Width="250" />
+        <DataGridTextColumn Header="Сумма вложений" Binding="{Binding TotalAmount, StringFormat={}{0:N2}}" Width="150" />
+        <DataGridTextColumn Header="Доход" Binding="{Binding TotalIncome, StringFormat={}{0:N2}}" Width="150" />
+        <DataGridTextColumn Header="Эфф. ставка" Binding="{Binding EffectiveRate, StringFormat={}{0:F2}%}}" Width="120" />
+      </DataGrid.Columns>
+    </DataGrid>
+  </Grid>
+</UserControl>

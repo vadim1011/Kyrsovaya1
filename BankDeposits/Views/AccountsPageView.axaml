@@ -1,0 +1,53 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:BankDeposits.ViewModels"
+             x:Class="BankDeposits.Views.AccountsPageView"
+             x:DataType="vm:AccountsPageViewModel">
+
+  <Grid RowDefinitions="Auto,Auto,*">
+    <!-- Панель поиска -->
+    <StackPanel Grid.Row="0" Orientation="Horizontal" Spacing="10" Margin="0,0,0,10">
+      <TextBox Text="{Binding SearchText}"
+               Watermark="Поиск по клиенту..."
+               Width="300" />
+      <Button Content="Поиск"
+              Command="{Binding SearchCommand}" />
+    </StackPanel>
+
+    <!-- Панель импорта/экспорта -->
+    <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="10" Margin="0,0,0,10">
+      <TextBlock Text="Импорт:" VerticalAlignment="Center" FontWeight="Bold" />
+      <Button Content="CSV" Command="{Binding ImportCSVCommand}" />
+      <Button Content="Excel" Command="{Binding ImportExcelCommand}" />
+      <Button Content="JSON" Command="{Binding ImportJSONCommand}" />
+      <Button Content="XML" Command="{Binding ImportXMLCommand}" />
+      <TextBlock Text="Экспорт:" VerticalAlignment="Center" FontWeight="Bold" Margin="20,0,0,0" />
+      <Button Content="CSV" Command="{Binding ExportCSVCommand}" />
+      <Button Content="Excel" Command="{Binding ExportExcelCommand}" />
+      <Button Content="JSON" Command="{Binding ExportJSONCommand}" />
+      <Button Content="XML" Command="{Binding ExportXMLCommand}" />
+    </StackPanel>
+
+    <!-- Таблица -->
+    <DataGrid Grid.Row="2"
+              Items="{Binding Accounts}"
+              SelectedItem="{Binding SelectedAccount}"
+              AutoGenerateColumns="False"
+              IsReadOnly="True"
+              GridLinesVisibility="All"
+              BorderThickness="1"
+              BorderBrush="#ccc">
+      <DataGrid.Columns>
+        <DataGridTextColumn Header="№ счета" Binding="{Binding Id}" Width="100" />
+        <DataGridTextColumn Header="Клиент" Binding="{Binding Client.FullName}" Width="200" />
+        <DataGridTextColumn Header="Вклад" Binding="{Binding Vklad.Name}" Width="150" />
+        <DataGridTextColumn Header="Дата открытия" Binding="{Binding OpenDate, StringFormat={}{0:dd.MM.yyyy}}" Width="120" />
+        <DataGridTextColumn Header="Дата закрытия" Binding="{Binding CloseDate, StringFormat={}{0:dd.MM.yyyy}}" Width="120" />
+        <DataGridTextColumn Header="Сумма" Binding="{Binding Amount, StringFormat={}{0:N2}}" Width="120" />
+        <DataGridTextColumn Header="Статус" Binding="{Binding Status}" Width="100" />
+        <DataGridTextColumn Header="К выплате" Binding="{Binding PayoutAmount, StringFormat={}{0:N2}}" Width="120" />
+        <DataGridTextColumn Header="Доход" Binding="{Binding Income, StringFormat={}{0:N2}}" Width="120" />
+      </DataGrid.Columns>
+    </DataGrid>
+  </Grid>
+</UserControl>
